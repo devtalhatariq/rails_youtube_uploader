@@ -1,0 +1,43 @@
+<div class="max-w-3xl mx-auto mt-10 px-4 sm:px-6 lg:px-8 bg-gray-200 rounded-lg shadow-lg p-8">
+  <h1 class="text-3xl font-semibold text-center mb-8 text-gray-800">Upload Video to YouTube</h1>
+
+  <%= form_with model: @video, local: true, class: "space-y-6" do |f| %>
+    <!-- Title Field -->
+    <div class="flex items-center space-x-4">
+      <%= f.label :title, class: "block text-lg font-medium text-gray-700 w-24" %>
+      <%= f.text_field :title, class: "mt-1 block w-full px-4 py-2 border border-gray-400 rounded-md shadow-sm bg-gray-100 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-gray-50" %>
+    </div>
+    <% if @video.errors[:title].any? %>
+      <div class="text-sm text-red-600">
+        <%= @video.errors[:title].first %>
+      </div>
+    <% end %>
+
+    <!-- Description Field -->
+    <div class="flex items-center space-x-4">
+      <%= f.label :description, class: "block text-lg font-medium text-gray-700 w-24" %>
+      <%= f.text_area :description, class: "mt-1 block w-full px-4 py-2 border border-gray-400 rounded-md shadow-sm bg-gray-100 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-gray-50", rows: 4 %>
+    </div>
+    <% if @video.errors[:description].any? %>
+      <div class="text-sm text-red-600">
+        <%= @video.errors[:description].first %>
+      </div>
+    <% end %>
+
+    <!-- File Upload Field -->
+    <div class="flex items-center space-x-4">
+      <%= f.label :file, class: "block text-lg font-medium text-gray-700 w-24" %>
+      <%= f.file_field :file, class: "mt-1 block w-full px-4 py-2 border border-gray-400 rounded-md shadow-sm bg-gray-100 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-gray-50" %>
+    </div>
+    <% if @video.errors[:file].any? %>
+      <div class="text-sm text-red-600">
+        <%= @video.errors[:file].first %>
+      </div>
+    <% end %>
+
+    <!-- Submit Button -->
+    <div>
+      <%= f.submit "Upload to YouTube", class: "w-full py-3 px-6 text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,12 @@
+<div class="max-w-xl mx-auto mt-10">
+  <h1 class="text-2xl font-bold mb-4"><%= @video.title %></h1>
+  <p class="mb-4 text-gray-600"><%= @video.description %></p>
+
+  <% if @video.youtube_video_id.present? %>
+    <div class="aspect-w-16 aspect-h-9">
+      <iframe class="w-full h-64" src="https://www.youtube.com/embed/<%= @video.youtube_video_id %>" frameborder="0" allowfullscreen></iframe>
+    </div>
+  <% else %>
+    <p class="text-red-600">YouTube upload failed or not available.</p>
+  <% end %>
+</div>
